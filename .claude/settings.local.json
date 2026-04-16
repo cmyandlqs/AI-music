@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:platform.minimaxi.com)",
+      "Bash(python:*)",
+      "Bash(wc -l scripts/music_response.json)",
+      "Bash(powershell -Command \"\\(Get-Content scripts/music_response.json | Measure-Object -Line\\).Lines\")"
+    ]
+  }
+}
