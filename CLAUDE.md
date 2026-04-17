@@ -19,85 +19,113 @@ uv venv .venv
 uv pip install python-dotenv requests
 
 # 或使用 pyproject.toml
-uv pip install -e .
+uv pip install -e ".[dev]"
 ```
-
-### 多 Agent 协作（Git Worktree）
-
-本项目采用多 Agent 并行开发模式：
-
-- **前端 Agent** 在 `worktree/frontend/` 分支工作
-- **后端 Agent** 在 `worktree/backend/` 分支工作
-- **主干** (`main`) 仅用于合并和发布
-
-**重要**：前后端文档（`docs/BACKEND_DEV.md`、`docs/FRONTEND_DEV.md`）必须保持一致。以下内容如有变更，双方必须同步更新：
-- API 接口契约（请求/响应格式、字段定义）
-- 数据模型（Pydantic models ↔ TypeScript types）
-- 环境变量配置
-- 技术栈版本
 
 ## Project Overview
 
-AI 音乐生成工具 (AI Music Generator) - 基于 MiniMax API 的歌词与音乐生成工具。当前版本是命令行工具，Web 应用（Vue 3 + FastAPI）在 `docs/` 中有详细设计文档但尚未实现。
+AI 音乐生成工具 (AI Music Generator) - 基于 MiniMax API 的歌词与音乐生成工具。
+
+- **CLI 脚本** (`scripts/`): 命令行工具，直接调用 MiniMax API
+- **Web 后端** (`backend/`): FastAPI API 服务，为前端提供接口
+- **Web 前端** (`frontend/`): Vue 3 + Naive UI，macOS 风格界面
 
 ## 常用命令
 
-### 当前 Python 脚本（scripts/）
+### 后端 (backend/)
 
 ```bash
-cd scripts
+cd backend
+
+# 安装依赖
+uv venv .venv && .venv\Scripts\activate
+uv pip install -e ".[dev]"
 
 # 配置 API Key
 cp .env.example .env
 # 编辑 .env 填入 MINIMAX_API_KEY
 
+# 启动开发服务器
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# 运行测试
+pytest tests/ -v
+
+# API 文档: http://localhost:8000/docs
+```
+
+### 前端 (frontend/)
+
+```bash
+cd frontend
+
 # 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+# 访问 http://localhost:5173
+
+# 运行测试
+npm run test
+```
+
+### CLI 脚本 (scripts/)
+
+```bash
+cd scripts
+cp .env.example .env  # 编辑填入 MINIMAX_API_KEY
 pip install python-dotenv requests
 
-# 生成歌词（编辑 prompt_lyrics.txt）
-python generate_lyrics.py
-
-# 生成音乐（编辑 prompt_music.txt 和 lyrics_music.txt）
-python generate_music.py
-
-# 转换 hex 音频为 MP3
-python hex_to_mp3.py
+python generate_lyrics.py   # 生成歌词
+python generate_music.py    # 生成音乐
+python hex_to_mp3.py        # 转换 hex 音频为 MP3
 ```
 
 ## 代码架构
 
-### 当前结构（scripts/）
-
 ```
-scripts/
-├── generate_lyrics.py      # 歌词生成脚本
-├── generate_music.py       # 音乐生成脚本
-├── hex_to_mp3.py           # hex→MP3 转换工具
-├── prompt_lyrics.txt       # 歌词生成 prompt（修改这里）
-├── prompt_music.txt         # 音乐风格 prompt
-├── lyrics_music.txt         # 歌词输入文件
-├── generated_lyrics.txt     # 生成的歌词输出
-├── music_response.json      # 音乐 API 响应
-├── output.mp3               # 最终音频输出
-├── .env                     # API 密钥配置
-└── .env.example             # 环境变量模板
+Music/
+├── backend/                    # FastAPI 后端
+│   ├── app/
+│   │   ├── main.py             # 应用入口
+│   │   ├── config.py           # 配置管理
+│   │   ├── api/v1/             # API 路由 (health, lyrics, music)
+│   │   ├── models/             # Pydantic 数据模型
+│   │   ├── services/           # 业务逻辑 (MiniMax client, lyrics, music, audio)
+│   │   ├── middleware/         # CORS + 错误处理
+│   │   └── utils/              # 异常、日志
+│   └── tests/                  # pytest 测试
+│
+├── frontend/                   # Vue 3 前端
+│   ├── src/
+│   │   ├── api/                # API 客户端
+│   │   ├── components/         # Vue 组件 (layout, lyrics, music, settings, common)
+│   │   ├── composables/        # 组合式函数
+│   │   ├── stores/             # Pinia 状态管理
+│   │   ├── views/              # 页面视图
+│   │   └── types/              # TypeScript 类型
+│   └── tests/
+│
+├── scripts/                    # 原始 CLI 脚本
+│   ├── generate_lyrics.py
+│   ├── generate_music.py
+│   └── hex_to_mp3.py
+│
+└── docs/                       # 开发文档
+    ├── BACKEND_DEV.md
+    ├── FRONTEND_DEV.md
+    ├── WEB_APP_REQUIREMENTS.md
+    └── api_ref_minimax.md
 ```
 
-### 工作流程
+## API 接口
 
-1. 编辑 `prompt_lyrics.txt` → 运行 `generate_lyrics.py` → 输出 `generated_lyrics.txt`
-2. 复制歌词到 `lyrics_music.txt`，编辑 `prompt_music.txt` → 运行 `generate_music.py` → 输出 `music_response.json`
-3. 运行 `hex_to_mp3.py` 将 hex 数据转为 `output.mp3`
-
-### Web 应用架构
-
-`docs/` 包含完整的前后端开发文档，通过 git worktree 并行开发：
-
-- **前端**: Vue 3 + TypeScript + Naive UI + Tailwind CSS + Howler.js + Pinia + Vite
-- **后端**: FastAPI + httpx + Pydantic + uvicorn
-- **API Base URL**: `http://localhost:8000/api/v1`
-
-详见 `docs/BACKEND_DEV.md` 和 `docs/FRONTEND_DEV.md`。
+- **Base URL**: `http://localhost:8000/api/v1`
+- **健康检查**: `GET /health`
+- **歌词生成**: `POST /api/v1/lyrics/generate`
+- **音乐生成**: `POST /api/v1/music/generate`
+- **音频转换**: `POST /api/v1/music/convert/hex-to-mp3`
 
 ## 音乐生成模型
 

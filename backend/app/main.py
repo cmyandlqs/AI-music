@@ -7,6 +7,7 @@ from app.api.v1.health import router as health_router
 from app.config import settings
 from app.middleware.cors import setup_cors
 from app.middleware.error_handler import setup_error_handlers
+from app.services.minimax_client import minimax_client
 from app.utils.logger import setup_logger
 
 logger = setup_logger("app", settings.LOG_LEVEL)
@@ -17,6 +18,7 @@ async def lifespan(app: FastAPI):
     logger.info(f"Starting {settings.APP_NAME} v{settings.APP_VERSION}")
     yield
     logger.info("Shutting down...")
+    await minimax_client.close()
 
 
 app = FastAPI(

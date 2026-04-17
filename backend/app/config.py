@@ -1,4 +1,4 @@
-import json
+from pydantic import field_validator
 from pydantic_settings import BaseSettings
 
 
@@ -30,30 +30,19 @@ class Settings(BaseSettings):
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",
-        # CORS_ORIGINS 从 env 读取时是 JSON 字符串，需要解析
-        "env_parse_none_str": "",
     }
 
+    @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
-    def customize_sources(
-        cls,
-        settings_cls,
-        init_settings,
-        env_settings,
-        dotenv_settings,
-        file_secret_settings,
-    ):
-        """自定义配置源，支持 JSON 格式的 CORS_ORIGINS"""
-        # 先加载环境变量和 .env
-        primary = super().customize_sources(
-            settings_cls,
-            init_settings,
-            env_settings,
-            dotenv_settings,
-            file_secret_settings,
-        )
+    def parse_cors_origins(cls, v):
+        if isinstance(v, str):
+            import json
 
-        return primary
+            try:
+                return json.loads(v)
+            except (json.JSONDecodeError, ValueError):
+                return [origin.strip() for origin in v.split(",")]
+        return v
 
 
 settings = Settings()
