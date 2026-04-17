@@ -3,8 +3,8 @@
     <div class="form-group">
       <label class="form-label">
         音乐描述 (Prompt)
-        <span v-if="!isCoverModel && !isInstrumental" class="optional">(音乐-2.6: 可选)</span>
-        <span v-if="isCoverModel || (model === 'music-2.6' && !isInstrumental)" class="required">*</span>
+        <span v-if="requiresPrompt" class="required">*</span>
+        <span v-else class="optional">(可选)</span>
       </label>
       <n-input
         :value="prompt"
@@ -13,7 +13,7 @@
         :rows="3"
         :maxlength="2000"
         show-count
-        placeholder="描述风格、情绪和场景，如：流行音乐, 难过, 适合在下雨的晚上"
+        :placeholder="promptPlaceholder"
       />
     </div>
 
@@ -38,6 +38,7 @@
         :placeholder="lyricsPlaceholder"
         :disabled="isInstrumental"
       />
+      <p v-if="!isInstrumental" class="form-hint">支持结构标签: [Intro] [Verse] [Chorus] [Bridge] 等</p>
       <p class="form-hint">支持结构标签: [Intro] [Verse] [Chorus] [Bridge] 等</p>
     </div>
 
@@ -80,10 +81,25 @@ const prompt = defineModel<string>('prompt')
 const lyrics = defineModel<string>('lyrics')
 
 const isCoverModel = computed(() => props.isCoverModel)
-
 const requiresLyrics = computed(() => props.requiresLyrics)
+const requiresPrompt = computed(() => props.requiresPrompt)
 
-const lyricsPlaceholder = '支持结构标签: [Intro] [Verse] [Chorus] [Bridge] 等\n\n或点击"使用 AI 生成歌词"创建新歌词'
+const promptPlaceholder = computed(() => {
+  if (isCoverModel.value) {
+    return '描述想要的翻唱风格，如：爵士风格，女声，慢节奏'
+  }
+  if (isInstrumental.value) {
+    return '描述纯音乐风格、情绪和场景，如：钢琴独奏，冥想，自然声音'
+  }
+  return '描述风格、情绪和场景，如：流行音乐, 难过, 适合在下雨的晚上'
+})
+
+const lyricsPlaceholder = computed(() => {
+  if (isInstrumental.value) {
+    return '纯音乐模式下无需歌词'
+  }
+  return '支持结构标签: [Intro] [Verse] [Chorus] [Bridge] 等\n\n或点击"使用 AI 生成歌词"创建新歌词'
+})
 </script>
 
 <style scoped>

@@ -1,6 +1,13 @@
 <template>
   <div class="advanced-settings">
-    <div class="settings-group">
+    <n-collapse>
+      <n-collapse-item name="advanced">
+        <template #header>
+          <span class="collapse-header">🔧 高级设置</span>
+        </template>
+
+        <div class="settings-content">
+          <div class="settings-group">
       <label class="form-label">生成选项</label>
       <div class="checkbox-list">
         <n-checkbox v-model:checked="stream">
@@ -61,12 +68,14 @@
       <p class="form-hint">
         可选值: 采样率 16000/24000/32000/44100 Hz, 比特率 32000/64000/128000/256000 bps, 格式 mp3/wav/pcm
       </p>
-    </div>
+        </div>
+      </n-collapse-item>
+    </n-collapse>
   </div>
 </template>
 
 <script setup lang="ts">
-import { NCheckbox, NRadioGroup, NRadioButton, NSelect } from 'naive-ui'
+import { NCheckbox, NRadioGroup, NRadioButton, NSelect, NCollapse, NCollapseItem } from 'naive-ui'
 import type { OutputFormat, AudioSetting } from '@/types/music'
 import { SAMPLE_RATES, BITRATES, AUDIO_FORMATS } from '@/utils/constants'
 
@@ -119,10 +128,24 @@ const formatOptions = AUDIO_FORMATS.map((f) => ({
   gap: 20px;
 }
 
+.collapse-header {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.settings-content {
+  padding-top: 8px;
+}
+
 .settings-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-bottom: 16px;
+}
+
+.settings-group:last-child {
+  margin-bottom: 0;
 }
 
 .form-label {

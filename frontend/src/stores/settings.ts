@@ -17,7 +17,22 @@ export const useSettingsStore = defineStore('settings', () => {
       primaryColorPressed: '#004BB8',
       primaryColorSuppl: '#007AFF',
       borderRadius: '10px',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+      boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+      errorColor: '#FF4D4F',
+      successColor: '#52C41A',
+      warningColor: '#FAAD14'
+    },
+    // 深色模式优化
+    Dropdown: {
+      color: 'rgba(30, 30, 30, 0.8)',
+      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.4)'
+    },
+    Card: {
+      color: 'rgba(30, 30, 30, 0.8)'
+    },
+    Input: {
+      color: '#2D2D2D',
+      colorFocus: 'rgba(0, 122, 255, 0.1)'
     },
     Button: {
       borderRadiusSmall: '8px',

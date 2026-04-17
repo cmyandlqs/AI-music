@@ -40,11 +40,13 @@ export function useMusicGenerator() {
   })
 
   const requiresLyrics = computed(() => {
-    return model.value === 'music-2.6' && !isInstrumental.value
+    const isMusicModel = model.value === 'music-2.6' || model.value === 'music-2.6-free'
+    return isMusicModel && !isInstrumental.value
   })
 
   const requiresPrompt = computed(() => {
-    return isCoverModel.value || (model.value === 'music-2.6' && !isInstrumental.value)
+    const isMusicModel = model.value === 'music-2.6' || model.value === 'music-2.6-free'
+    return isCoverModel.value || (isMusicModel && isInstrumental.value)
   })
 
   const generate = async () => {

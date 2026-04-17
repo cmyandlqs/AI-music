@@ -18,7 +18,7 @@
       />
     </CardContainer>
 
-    <CardContainer title="🔧 高级设置">
+    <CardContainer>
       <AdvancedSettings
         v-model:stream="stream"
         v-model:outputFormat="outputFormat"

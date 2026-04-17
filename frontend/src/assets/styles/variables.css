@@ -1,9 +1,10 @@
 :root {
-  /* macOS Blue */
+  /* 统一强调色 - 电光蓝 */
   --primary: #007AFF;
   --primary-hover: #0051D5;
   --primary-pressed: #004BB8;
   --primary-suppl: #007AFF;
+  --primary-active: rgba(0, 122, 255, 0.1);
 
   /* 背景色 */
   --bg-primary: #F5F5F7;
@@ -41,18 +42,38 @@
   --blur-strength: 20px;
 }
 
-/* 暗色模式支持 */
+/* 暗色模式支持 - 3 层色阶系统 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-primary: #1D1D1F;
-    --bg-card: rgba(40, 40, 42, 0.8);
-    --bg-sidebar: rgba(30, 30, 32, 0.9);
-    --bg-modal: rgba(40, 40, 42, 0.95);
+    /* 底层 - 最深 */
+    --bg-primary: #000000;
+    --bg-sidebar: #0A0A0A;
 
-    --text-primary: #F5F5F7;
-    --text-secondary: #AEAEB2;
-    --text-tertiary: #86868B;
+    /* 组件层 - 中等 */
+    --bg-card: rgba(30, 30, 30, 0.8);
+    --bg-modal: rgba(40, 40, 40, 0.95);
 
-    --border: rgba(255, 255, 255, 0.1);
+    /* 悬浮/输入层 - 最浅 */
+    --bg-input: #2D2D2D;
+    --bg-hover: rgba(45, 45, 45, 0.5);
+
+    /* 文字色优化 */
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.65);
+    --text-tertiary: rgba(255, 255, 255, 0.45);
+
+    /* 边框与分割线 */
+    --border: rgba(255, 255, 255, 0.08);
+    --border-focus: rgba(0, 122, 255, 0.3);
+
+    /* 状态色优化（提高明度） */
+    --error: #FF4D4F;
+    --success: #52C41A;
+    --warning: #FAAD14;
+
+    /* 阴影优化 */
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
   }
 }

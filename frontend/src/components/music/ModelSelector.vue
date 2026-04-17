@@ -53,9 +53,15 @@ const selectedModel = computed({
 }
 
 .model-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .model-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .model-item {
@@ -68,12 +74,12 @@ const selectedModel = computed({
 
 .model-item:hover {
   border-color: var(--primary);
-  background: rgba(0, 122, 255, 0.02);
+  background: var(--primary-active);
 }
 
 .model-item.selected {
   border-color: var(--primary);
-  background: rgba(0, 122, 255, 0.05);
+  background: var(--primary-active);
 }
 
 .model-content {
