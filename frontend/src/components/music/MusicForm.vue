@@ -7,7 +7,8 @@
         <span v-if="isCoverModel || (model === 'music-2.6' && !isInstrumental)" class="required">*</span>
       </label>
       <n-input
-        v-model:value="prompt"
+        :value="prompt"
+        @update:value="(val) => $emit('update:prompt', val)"
         type="textarea"
         :rows="3"
         :maxlength="2000"
@@ -28,7 +29,8 @@
         </n-button>
       </div>
       <n-input
-        v-model:value="lyrics"
+        :value="lyrics"
+        @update:value="(val) => $emit('update:lyrics', val)"
         type="textarea"
         :rows="6"
         :maxlength="3500"

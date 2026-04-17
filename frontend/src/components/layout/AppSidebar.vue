@@ -7,7 +7,7 @@
   >
     <div class="sidebar-content">
       <n-menu
-        v-model:value="activeKey"
+        :value="activeKey"
         :options="menuOptions"
         @update:value="handleMenuSelect"
       />

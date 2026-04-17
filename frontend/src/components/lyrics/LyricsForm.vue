@@ -2,7 +2,7 @@
   <div class="lyrics-form">
     <div class="form-group">
       <label class="form-label">生成模式</label>
-      <n-radio-group v-model:value="mode" name="lyrics-mode">
+      <n-radio-group :value="mode" @update:value="(val) => $emit('update:mode', val)" name="lyrics-mode">
         <n-radio-button value="write_full_song">
           写完整歌曲
         </n-radio-button>
@@ -15,7 +15,8 @@
     <div class="form-group">
       <label class="form-label">提示词 (Prompt)</label>
       <n-input
-        v-model:value="prompt"
+        :value="prompt"
+        @update:value="(val) => $emit('update:prompt', val)"
         type="textarea"
         :rows="4"
         :maxlength="2000"
@@ -27,7 +28,8 @@
     <div class="form-group">
       <label class="form-label">歌曲标题 (可选)</label>
       <n-input
-        v-model:value="title"
+        :value="title"
+        @update:value="(val) => $emit('update:title', val)"
         placeholder="输入歌曲标题"
         :maxlength="100"
         show-count
@@ -37,7 +39,8 @@
     <div v-if="mode === 'edit'" class="form-group">
       <label class="form-label">原始歌词</label>
       <n-input
-        v-model:value="lyrics"
+        :value="lyrics"
+        @update:value="(val) => $emit('update:lyrics', val)"
         type="textarea"
         :rows="6"
         :maxlength="3500"

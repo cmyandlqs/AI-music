@@ -12,23 +12,28 @@
 
 ### 方式一：Web 应用（推荐）
 
-**后端：**
+**一键启动（Windows）：**
 
 ```bash
-cd backend
-cp .env.example .env          # 编辑 .env 填入 MINIMAX_API_KEY
-uv venv .venv                 # 创建虚拟环境
-.venv\Scripts\activate        # Windows 激活
-uv pip install -e ".[dev]"    # 安装依赖
-uvicorn app.main:app --reload # 启动后端 http://localhost:8000
+# 首次运行需先安装依赖
+cd backend && cp .env.example .env && uv venv .venv && .venv\Scripts\activate && uv pip install -e ".[dev]"
+cd ../frontend && npm install
+
+# 一键启动前后端
+.\dev.ps1
 ```
 
-**前端：**
+**手动启动：**
 
 ```bash
+# 后端
+cd backend
+.venv\Scripts\activate
+uvicorn app.main:app --reload
+
+# 前端（新终端）
 cd frontend
-npm install                   # 安装依赖
-npm run dev                   # 启动前端 http://localhost:5173
+npm run dev
 ```
 
 打开 `http://localhost:5173` 即可使用。

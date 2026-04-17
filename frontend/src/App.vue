@@ -1,5 +1,5 @@
 <template>
-  <n-config-provider :theme="settingsStore.macOSTheme" :locale="zhCN" :date-locale="dateZhCN">
+  <n-config-provider :theme-overrides="settingsStore.macOSTheme" :locale="zhCN" :date-locale="dateZhCN">
     <n-message-provider>
       <n-dialog-provider>
         <n-notification-provider>

@@ -4,7 +4,14 @@
       "WebFetch(domain:platform.minimaxi.com)",
       "Bash(python:*)",
       "Bash(wc -l scripts/music_response.json)",
-      "Bash(powershell -Command \"\\(Get-Content scripts/music_response.json | Measure-Object -Line\\).Lines\")"
+      "Bash(powershell -Command \"\\(Get-Content scripts/music_response.json | Measure-Object -Line\\).Lines\")",
+      "Bash(taskkill /F /IM uvicorn.exe)",
+      "Bash(taskkill /F /IM python.exe /FI \"WINDOWTITLE eq AI Music Backend*\")",
+      "Bash(taskkill /F /IM node.exe /FI \"WINDOWTITLE eq AI Music Frontend*\")",
+      "Bash(tasklist)",
+      "Bash(.venv\\\\Scripts\\\\python.exe -c \"import sys; print\\('\\\\n'.join\\(sys.path\\)\\)\")",
+      "Bash(.venv/Scripts/pip.exe list:*)",
+      "Bash(powershell.exe:*)"
     ]
   }
 }

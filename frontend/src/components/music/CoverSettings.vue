@@ -50,7 +50,8 @@
         <span class="char-count">{{ prompt.length }}/300</span>
       </label>
       <n-input
-        v-model:value="prompt"
+        :value="prompt"
+        @update:value="(val) => $emit('update:prompt', val)"
         type="textarea"
         :rows="3"
         :maxlength="300"
