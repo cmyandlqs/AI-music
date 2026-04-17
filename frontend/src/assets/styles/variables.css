@@ -1,0 +1,58 @@
+:root {
+  /* macOS Blue */
+  --primary: #007AFF;
+  --primary-hover: #0051D5;
+  --primary-pressed: #004BB8;
+  --primary-suppl: #007AFF;
+
+  /* 背景色 */
+  --bg-primary: #F5F5F7;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-sidebar: rgba(245, 245, 247, 0.9);
+  --bg-modal: rgba(255, 255, 255, 0.95);
+
+  /* 文字色 */
+  --text-primary: #1D1D1F;
+  --text-secondary: #86868B;
+  --text-tertiary: #AEAEB2;
+
+  /* 边框色 */
+  --border: rgba(0, 0, 0, 0.08);
+  --border-focus: rgba(0, 122, 255, 0.3);
+
+  /* 功能色 */
+  --success: #34C759;
+  --warning: #FF9500;
+  --error: #FF3B30;
+  --info: #5AC8FA;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* 毛玻璃效果 */
+  --blur-strength: 20px;
+}
+
+/* 暗色模式支持 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1D1D1F;
+    --bg-card: rgba(40, 40, 42, 0.8);
+    --bg-sidebar: rgba(30, 30, 32, 0.9);
+    --bg-modal: rgba(40, 40, 42, 0.95);
+
+    --text-primary: #F5F5F7;
+    --text-secondary: #AEAEB2;
+    --text-tertiary: #86868B;
+
+    --border: rgba(255, 255, 255, 0.1);
+  }
+}

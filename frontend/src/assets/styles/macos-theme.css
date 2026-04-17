@@ -1,0 +1,273 @@
+/* macOS 风格卡片 */
+.macos-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(var(--blur-strength));
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s ease;
+}
+
+.macos-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* macOS 风格输入框 */
+.macos-input {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.macos-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+/* macOS 风格按钮 */
+.macos-button {
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.macos-button-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.macos-button-primary:hover {
+  background: var(--primary-hover);
+  transform: scale(1.02);
+}
+
+.macos-button-primary:active {
+  background: var(--primary-pressed);
+  transform: scale(0.98);
+}
+
+.macos-button-secondary {
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--primary);
+  border: none;
+}
+
+.macos-button-secondary:hover {
+  background: rgba(0, 122, 255, 0.2);
+}
+
+/* macOS 风格进度条 */
+.macos-progress {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.macos-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--info));
+  transition: width 0.3s ease;
+}
+
+/* macOS 风格滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* macOS 风格模态框 */
+.macos-modal {
+  background: var(--bg-modal);
+  backdrop-filter: blur(var(--blur-strength));
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* macOS 风格侧边栏 */
+.macos-sidebar {
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(var(--blur-strength));
+  border-right: 1px solid var(--border);
+}
+
+/* macOS 风格标签页 */
+.macos-tabs {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+
+.macos-tab {
+  padding: 6px 16px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.macos-tab-active {
+  background: var(--primary);
+  color: white;
+}
+
+.macos-tab-inactive {
+  color: var(--text-secondary);
+}
+
+.macos-tab-inactive:hover {
+  background: rgba(0, 122, 255, 0.1);
+}
+
+/* 布局 */
+.app-layout {
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+.app-sidebar {
+  width: 200px;
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(var(--blur-strength));
+  border-right: 1px solid var(--border);
+}
+
+.app-header {
+  height: 56px;
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-strength));
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.app-main {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* 卡片容器 */
+.card-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(var(--blur-strength));
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 表单样式 */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+/* 文字颜色 */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-tertiary {
+  color: var(--text-tertiary);
+}
+
+/* 按钮组 */
+.button-group {
+  display: flex;
+  gap: 12px;
+}
+
+/* 功能按钮 */
+.action-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.action-btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.action-btn-primary:disabled {
+  background: var(--text-tertiary);
+  cursor: not-allowed;
+}
+
+.action-btn-secondary {
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--primary);
+  border: none;
+}
+
+.action-btn-secondary:hover {
+  background: rgba(0, 122, 255, 0.2);
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--primary);
+}
