@@ -3,7 +3,8 @@
     <div class="form-group">
       <label class="form-label">默认音乐模型</label>
       <n-select
-        v-model:value="defaultModel"
+        :value="settingsStore.defaultModel"
+        @update:value="(val) => settingsStore.defaultModel = val"
         :options="modelOptions"
         placeholder="选择默认模型"
       />
@@ -12,7 +13,8 @@
     <div class="form-group">
       <label class="form-label">默认采样率</label>
       <n-select
-        v-model:value="defaultSampleRate"
+        :value="settingsStore.defaultSampleRate"
+        @update:value="(val) => settingsStore.defaultSampleRate = val"
         :options="sampleRateOptions"
         placeholder="选择采样率"
       />
@@ -21,7 +23,8 @@
     <div class="form-group">
       <label class="form-label">默认比特率</label>
       <n-select
-        v-model:value="defaultBitrate"
+        :value="settingsStore.defaultBitrate"
+        @update:value="(val) => settingsStore.defaultBitrate = val"
         :options="bitrateOptions"
         placeholder="选择比特率"
       />
@@ -30,7 +33,8 @@
     <div class="form-group">
       <label class="form-label">请求超时时间（秒）</label>
       <n-input-number
-        v-model:value="requestTimeout"
+        :value="settingsStore.requestTimeout"
+        @update:value="(val) => settingsStore.requestTimeout = val"
         :min="30"
         :max="300"
         placeholder="请求超时时间"
@@ -45,11 +49,6 @@ import { useSettingsStore } from '@/stores/settings'
 import { MUSIC_MODELS, SAMPLE_RATES, BITRATES } from '@/utils/constants'
 
 const settingsStore = useSettingsStore()
-
-const defaultModel = settingsStore.defaultModel
-const defaultSampleRate = settingsStore.defaultSampleRate
-const defaultBitrate = settingsStore.defaultBitrate
-const requestTimeout = settingsStore.requestTimeout
 
 const modelOptions = MUSIC_MODELS.map((m) => ({
   label: m.label,

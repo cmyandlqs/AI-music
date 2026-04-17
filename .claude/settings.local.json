@@ -11,7 +11,12 @@
       "Bash(tasklist)",
       "Bash(.venv\\\\Scripts\\\\python.exe -c \"import sys; print\\('\\\\n'.join\\(sys.path\\)\\)\")",
       "Bash(.venv/Scripts/pip.exe list:*)",
-      "Bash(powershell.exe:*)"
+      "Bash(powershell.exe:*)",
+      "Bash(git worktree:*)",
+      "Bash(git -C Music-backend status --short)",
+      "Bash(git -C Music-frontend status --short)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)"
     ]
   }
 }

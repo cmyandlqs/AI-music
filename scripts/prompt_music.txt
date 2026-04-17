@@ -1,31 +1,13 @@
-主题：大爱仙尊古月方源励志成长主题曲
-风格：抒情热血，中国风流行，中快节奏
-调性：E小调 或 C小调
-速度：85-100 BPM
-人声：男声独唱，情感充沛，略带沙哑质感
+A melancholic yet powerful 88 BPM ancient Chinese Gu-Feng ballad with orchestral elements, featuring a strong, expressive female vocal with classical Chinese inflections and dynamic emotional delivery capable of both intimate sorrow and explosive power.
 
-乐器配置：
-- 主奏：古筝/笛子（中国传统乐器）
-- 节奏：鼓组（热血向）
-- 伴奏：弦乐铺底，电子合成器点缀
+The song follows an epic narrative arc of a small person with mediocre talent who, through sheer persistence and unyielding determination, rises against all odds to become the Eleventh Reverend. The emotional journey: oppression and despair in the intro → tragic struggle through centuries of hardship → defiant hope after rebirth → explosive determination in the choruses → spiritual transcendence in the bridge → triumphant culmination in the final chorus.
 
-情绪描述：
-- 开篇：低沉压抑，像在黑暗中觉醒
-- 主歌：逐渐积蓄力量，坚定前行
-- 副歌：热血激昂，高亢壮阔
-- 桥段：升华突破，尊者气象
-- 结尾：壮阔收尾，余韵悠长
 
-制作风格：
-- 前奏以钢琴或古筝引入
-- 副歌加入鼓点和弦乐
-- 中国风元素与现代流行结合
-- 情感递进明显，高潮部分力量感强
+Key production elements:
+- Traditional Chinese instruments: guzheng (plucking patterns building in intensity), bamboo flute/dizi (melodic lines), erhu (emotional swells), pipa (driving rhythmic texture), suona (epic climax moments)
+- Orchestral enhancement: string sections for epic swells, war drums and taiko for rhythmic power and battle energy
+- Vocal style: powerful female vocals with classical Chinese inflections, capable of both intimate melancholic verses and explosive, belting choruses. Reference: the emotional range and power of Chinese diva vocalists like Faye Wong or Na Ying, but adapted for classical Gu-Feng style. The voice should transition from suppressed sorrow to fierce defiance
+- Tempo: 88 BPM - driving pace with forward momentum and emotional urgency
+- Mood progression: desolate → oppressed → tragic → defiant → explosive → transcendent → triumphant → legendary
 
-参考意象：
-- 春秋蝉鸣、重生希望
-- 落魄谷、荡魂山
-- 求道修行、尊者境界
-
-歌词结构：
-[Intro] → [Verse] → [Pre-Chorus] → [Chorus] → [Verse] → [Pre-Chorus] → [Chorus] → [Bridge] → [Chorus] → [Outro]
+Reference points: similar emotional arc to "Nian Lun" (年轮) with its time/reincarnation themes and classical Chinese instrumentation, but with explosive choruses powered by a fierce female vocal. The persistence theme is expressed through both emotional depth and raw power - a small person's quiet endurance igniting into defiant triumph.

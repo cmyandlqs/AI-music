@@ -2,11 +2,11 @@
   <div class="form-group">
     <label class="form-label">API Key</label>
     <n-input
-      v-model:value="apiKey"
+      :value="settingsStore.apiKey"
+      @update:value="(val) => settingsStore.apiKey = val"
       type="password"
       show-password-on="click"
       placeholder="sk-cp-xxxx..."
-      @update:value="handleUpdate"
     />
     <p class="form-hint">
       <a href="https://platform.minimaxi.com/" target="_blank" rel="noopener">
@@ -21,11 +21,6 @@ import { NInput } from 'naive-ui'
 import { useSettingsStore } from '@/stores/settings'
 
 const settingsStore = useSettingsStore()
-const apiKey = settingsStore.apiKey
-
-const handleUpdate = (value: string) => {
-  settingsStore.apiKey.value = value
-}
 </script>
 
 <style scoped>
